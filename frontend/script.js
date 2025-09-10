@@ -1,5 +1,5 @@
 // API base URL - adjust this if your backend runs on a different port
-const API_BASE_URL = "http://localhost:3000/api/auth";
+const API_BASE_URL = window.location.origin + "/api/auth";
 
 // DOM Elements
 const loginForm = document.getElementById("login-form");

@@ -90,8 +90,52 @@ app.use(
 // Serve static files from the frontend directory
 app.use(express.static(path.join(__dirname, "frontend")));
 
-// Serve the frontend app for all routes
-app.get(["/", "/register", "/login"], (req, res) => {
+// Explicitly serve the main files
+app.get("/", (req, res) => {
+  // If user is authenticated via Auth0, show Auth0 status
+  if (req.oidc && req.oidc.isAuthenticated()) {
+    res.send(`
+      <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+        <h2>Logged in via Auth0</h2>
+        <p>Welcome, ${req.oidc.user.name}!</p>
+        <p>Email: ${req.oidc.user.email}</p>
+        <a href="/logout" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px;">Logout</a>
+      </div>
+    `);
+  } else {
+    // Otherwise serve the frontend
+    res.sendFile(path.join(__dirname, "frontend", "index.html"));
+  }
+});
+
+app.get("/register", (req, res) => {
+  res.sendFile(path.join(__dirname, "frontend", "index.html"));
+});
+
+app.get("/login", (req, res) => {
+  // If user is authenticated via Auth0, show Auth0 status
+  if (req.oidc && req.oidc.isAuthenticated()) {
+    res.send(`
+      <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+        <h2>Logged in via Auth0</h2>
+        <p>Welcome, ${req.oidc.user.name}!</p>
+        <p>Email: ${req.oidc.user.email}</p>
+        <a href="/logout" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px;">Logout</a>
+      </div>
+    `);
+  } else {
+    res.sendFile(path.join(__dirname, "frontend", "index.html"));
+  }
+});
+
+// Catch-all route to serve index.html for any unmatched routes (for SPA)
+app.get("*", (req, res) => {
+  // Check if the request is for a file extension (to avoid serving index.html for API requests)
+  if (req.path.includes(".")) {
+    // If it looks like a file request, return 404
+    return res.status(404).send("Not found");
+  }
+
   // If user is authenticated via Auth0, show Auth0 status
   if (req.oidc && req.oidc.isAuthenticated()) {
     res.send(`
