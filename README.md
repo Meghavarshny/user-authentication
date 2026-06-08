@@ -2,6 +2,10 @@
 
 This is a complete user authentication and authorization system built with Node.js, Express.js, MongoDB, and JWT tokens. It also includes Auth0 integration for social login capabilities and a frontend interface for user interaction.
 
+🚀 Live Demo
+Backend Deployment
+🔗https://user-authentication-j6q9.onrender.com/ 
+
 ## Features
 
 - User registration with validation
